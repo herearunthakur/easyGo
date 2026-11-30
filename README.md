@@ -16,7 +16,9 @@ Modern React redesign of [easygo.co.in](https://easygo.co.in). Corporate site fo
 
 Pushes to `main` auto-deploy via GitHub Actions.
 
-**First-time setup on GitHub:** Repo → **Settings** → **Pages** → Source: **GitHub Actions**.
+**First-time setup on GitHub:** Repo → **Settings** → **Pages** → **Build and deployment** → Source: **GitHub Actions** (not “Deploy from a branch”).
+
+If you see a blank page, Pages is likely serving the repo root instead of the built `dist` folder — switch the source to **GitHub Actions** and re-run the workflow under the **Actions** tab.
 
 ## Getting Started
 
