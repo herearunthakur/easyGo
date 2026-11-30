@@ -16,9 +16,15 @@ Modern React redesign of [easygo.co.in](https://easygo.co.in). Corporate site fo
 
 Pushes to `main` auto-deploy via GitHub Actions.
 
-**First-time setup on GitHub:** Repo → **Settings** → **Pages** → **Build and deployment** → Source: **GitHub Actions** (not “Deploy from a branch”).
+**GitHub Pages setup (required once):**
 
-If you see a blank page, Pages is likely serving the repo root instead of the built `dist` folder — switch the source to **GitHub Actions** and re-run the workflow under the **Actions** tab.
+1. Repo → **Settings** → **Pages**
+2. **Build and deployment** → Source: **Deploy from a branch**
+3. Branch: **`gh-pages`** → folder **`/ (root)`** → **Save**
+
+The workflow pushes the built `dist` folder to the `gh-pages` branch on every push to `main`.
+
+If you see a **blank page**, Pages is serving the `main` branch source instead of `gh-pages` — fix the setting above.
 
 ## Getting Started
 
