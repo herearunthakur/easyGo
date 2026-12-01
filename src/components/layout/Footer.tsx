@@ -10,9 +10,11 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & contact */}
           <div>
-            <p className="font-heading text-lg font-bold">
-              EASY<span className="text-primary">GO</span> Technologies
-            </p>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="EasyGo Technologies"
+              className="h-10 w-auto brightness-0 invert"
+            />
             <p className="mt-2 text-sm text-secondary-foreground/80">{company.tagline}</p>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2">

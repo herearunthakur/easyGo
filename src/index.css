@@ -64,3 +64,33 @@
     @apply font-heading;
   }
 }
+
+@layer components {
+  .product-content h4 {
+    @apply font-heading font-semibold text-lg mt-6 mb-2;
+  }
+
+  .product-content p {
+    @apply text-muted-foreground leading-relaxed mb-3;
+  }
+
+  .product-content ul {
+    @apply list-disc pl-5 space-y-1 text-muted-foreground mb-4;
+  }
+
+  .product-content strong {
+    @apply text-foreground font-semibold;
+  }
+
+  .job-content h4 {
+    @apply font-heading font-semibold text-base mt-6 mb-2;
+  }
+
+  .job-content p {
+    @apply text-muted-foreground leading-relaxed mb-3;
+  }
+
+  .job-content ul {
+    @apply list-disc pl-5 space-y-1 text-muted-foreground mb-4;
+  }
+}

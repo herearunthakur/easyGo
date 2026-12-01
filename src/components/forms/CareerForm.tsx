@@ -1,12 +1,23 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { careerPositions } from "@/data/products";
+import { careerPositions } from "@/data/careers";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function CareerForm() {
+type CareerFormProps = {
+  defaultPosition?: string;
+};
+
+export function CareerForm({ defaultPosition }: CareerFormProps) {
   const [loading, setLoading] = useState(false);
+  const [position, setPosition] = useState(defaultPosition ?? "");
+
+  useEffect(() => {
+    if (defaultPosition) {
+      setPosition(defaultPosition);
+    }
+  }, [defaultPosition]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -17,6 +28,8 @@ export function CareerForm() {
         description: "This is a demo form. Resume upload will be enabled in Phase 2.",
       });
       (e.target as HTMLFormElement).reset();
+      if (defaultPosition) setPosition(defaultPosition);
+      else setPosition("");
     }, 600);
   };
 
@@ -48,6 +61,8 @@ export function CareerForm() {
           id="position"
           name="position"
           required
+          value={position}
+          onChange={(e) => setPosition(e.target.value)}
           className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
         >
           <option value="">Select a position</option>

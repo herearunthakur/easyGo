@@ -9,6 +9,7 @@ const Products = lazy(() => import("@/pages/Products"));
 const ProductDetail = lazy(() => import("@/pages/ProductDetail"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const Career = lazy(() => import("@/pages/Career"));
+const JobDetail = lazy(() => import("@/pages/JobDetail"));
 const Warranty = lazy(() => import("@/pages/Warranty"));
 const Events = lazy(() => import("@/pages/Events"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/products/:slug" element={<ProductDetail />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/career" element={<Career />} />
+            <Route path="/career/:id" element={<JobDetail />} />
             <Route path="/warranty" element={<Warranty />} />
             <Route path="/events" element={<Events />} />
             <Route path="*" element={<NotFound />} />

@@ -52,11 +52,12 @@ export function Header() {
       {/* Main nav */}
       <NavShell scrolled={scrolled}>
         <nav className="container flex h-16 items-center justify-between">
-          <Link to="/" className="flex flex-col leading-tight">
-            <span className="font-heading text-lg font-bold tracking-tight">
-              EASY<span className="text-primary">GO</span>
-            </span>
-            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Technologies</span>
+          <Link to="/" className="flex items-center gap-2">
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="EasyGo Technologies"
+              className="h-9 w-auto"
+            />
           </Link>
 
           {/* Desktop nav */}
