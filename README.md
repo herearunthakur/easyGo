@@ -36,6 +36,24 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173).
 
+## Backend API (live site)
+
+The app talks to the same PHP API as [easygo.co.in](https://easygo.co.in). Base URL defaults to `https://easygo.co.in/test/php_backend` (override with `VITE_API_BASE_URL`).
+
+| Endpoint | Method | Used for |
+|----------|--------|----------|
+| `/api/products.php` | GET | Product catalog |
+| `/api/contactus.php` | POST JSON | Contact form |
+| `/api/warranty.php/register` | POST multipart | Warranty registration |
+| `/api/warranty.php/search?query=` | GET | Warranty lookup |
+| `/api/applynow.php` | POST multipart | Career applications |
+| `/api/vacancies.php` | GET | Job listings (falls back to local data if DB unavailable) |
+| `/api/values.php` | GET | News & events |
+| `/api/images.php` | GET | Homepage carousel images |
+| `/api/clients.php` | GET | Client logos |
+| `/api/directors.php` | GET | Leadership on About |
+| `/api/visitors.php` / `/increment` | GET / POST | Footer visitor count |
+
 Preview production build locally:
 
 ```bash

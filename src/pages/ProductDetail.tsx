@@ -1,13 +1,15 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, FileText } from "lucide-react";
 import { PageMeta } from "@/components/PageMeta";
-import { getProductBySlug, products, categoryLabels } from "@/data/products";
+import { useCatalog } from "@/context/CatalogContext";
+import { categoryLabels } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/products/ProductCard";
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const { getProductBySlug, products } = useCatalog();
   const product = slug ? getProductBySlug(slug) : undefined;
 
   if (!product) {

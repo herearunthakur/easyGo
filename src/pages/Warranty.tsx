@@ -1,5 +1,6 @@
 import { PageMeta } from "@/components/PageMeta";
 import { WarrantyForm } from "@/components/forms/WarrantyForm";
+import { WarrantyStatus } from "@/components/forms/WarrantyStatus";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const warrantyPoints = [
@@ -44,14 +45,24 @@ export default function Warranty() {
             ))}
           </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Register Your Product</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <WarrantyForm />
-            </CardContent>
-          </Card>
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Check Warranty Status</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <WarrantyStatus />
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Register Your Product</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <WarrantyForm />
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
     </>

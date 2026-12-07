@@ -1,13 +1,20 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Briefcase, MapPin } from "lucide-react";
 import { PageMeta } from "@/components/PageMeta";
-import { getCareerById } from "@/data/careers";
+import { useCareerPositions } from "@/hooks/useCareerPositions";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 export default function JobDetail() {
   const { id } = useParams<{ id: string }>();
-  const job = id ? getCareerById(id) : undefined;
+  const { getById, loading } = useCareerPositions();
+  const job = id ? getById(id) : undefined;
+
+  if (loading) {
+    return (
+      <div className="container py-24 text-center text-muted-foreground">Loading…</div>
+    );
+  }
 
   if (!job) {
     return (

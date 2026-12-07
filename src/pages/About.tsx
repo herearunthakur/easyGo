@@ -1,8 +1,12 @@
+import { useEffect, useState } from "react";
 import { Leaf, Zap, Wind, Cpu } from "lucide-react";
 import { PageMeta } from "@/components/PageMeta";
 import { categories } from "@/data/products";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CtaBand } from "@/components/home/CtaBand";
+import { fetchDirectors } from "@/lib/api/services";
+import { assetUrl } from "@/lib/api/transform";
+import type { ApiDirector } from "@/lib/api/types";
 
 const verticalIcons = {
   agriculture: Leaf,
@@ -12,6 +16,12 @@ const verticalIcons = {
 };
 
 export default function About() {
+  const [directors, setDirectors] = useState<ApiDirector[]>([]);
+
+  useEffect(() => {
+    fetchDirectors().then(setDirectors);
+  }, []);
+
   return (
     <>
       <PageMeta
@@ -54,6 +64,33 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      {directors.length > 0 ? (
+        <section className="py-16 md:py-20 border-t">
+          <div className="container">
+            <h2 className="font-heading text-2xl md:text-3xl font-bold text-center mb-12">Leadership</h2>
+            <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
+              {directors.map((d) => (
+                <Card key={d.id}>
+                  <CardContent className="pt-6 flex gap-4">
+                    <img
+                      src={assetUrl(d.image)}
+                      alt={d.name}
+                      className="h-24 w-24 rounded-full object-cover shrink-0"
+                      loading="lazy"
+                    />
+                    <div>
+                      <p className="font-heading font-semibold">{d.name}</p>
+                      <p className="text-sm text-primary">{d.designation}</p>
+                      <p className="mt-2 text-sm text-muted-foreground">{d.message}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="bg-muted/50 py-16">
         <div className="container max-w-3xl text-center">

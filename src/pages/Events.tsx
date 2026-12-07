@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import { PageMeta } from "@/components/PageMeta";
+import { fetchEvents } from "@/lib/api/services";
+import type { EventItem } from "@/lib/api/transform";
 import { newsItems } from "@/data/news";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,7 +14,19 @@ function formatDate(dateStr: string) {
   });
 }
 
+const initial: EventItem[] = newsItems.map((n) => ({
+  ...n,
+  body: n.excerpt,
+  image: "",
+}));
+
 export default function Events() {
+  const [items, setItems] = useState<EventItem[]>(initial);
+
+  useEffect(() => {
+    fetchEvents().then(setItems);
+  }, []);
+
   return (
     <>
       <PageMeta title="News & Events" description="Latest news and events from EasyGo Technologies." />
@@ -25,8 +40,16 @@ export default function Events() {
 
       <section className="py-12 md:py-16">
         <div className="container space-y-6 max-w-3xl">
-          {newsItems.map((item) => (
+          {items.map((item) => (
             <Card key={item.id}>
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt=""
+                  className="w-full max-h-64 object-cover rounded-t-lg"
+                  loading="lazy"
+                />
+              ) : null}
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
                   <Badge variant="secondary">{item.category}</Badge>
@@ -35,7 +58,7 @@ export default function Events() {
                 <CardTitle>{item.title}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground leading-relaxed">{item.excerpt}</p>
+                <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{item.body}</p>
               </CardContent>
             </Card>
           ))}

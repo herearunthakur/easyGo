@@ -3,9 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import { PageMeta } from "@/components/PageMeta";
 import { CategoryFilter } from "@/components/products/CategoryFilter";
 import { ProductGrid } from "@/components/products/ProductGrid";
-import { getProductsByCategory, type ProductCategory } from "@/data/products";
+import { useCatalog } from "@/context/CatalogContext";
+import type { ProductCategory } from "@/data/products";
 
-const validCategories = ["agriculture", "esp", "gas-monitoring", "embedded", "security"] as const;
+const validCategories = ["agriculture", "esp", "gas-monitoring", "embedded"] as const;
 
 function parseCategory(param: string | null): ProductCategory | "all" {
   if (param && validCategories.includes(param as ProductCategory)) {
@@ -15,6 +16,7 @@ function parseCategory(param: string | null): ProductCategory | "all" {
 }
 
 export default function Products() {
+  const { getProductsByCategory } = useCatalog();
   const [searchParams, setSearchParams] = useSearchParams();
   const [category, setCategory] = useState<ProductCategory | "all">(
     parseCategory(searchParams.get("category")),

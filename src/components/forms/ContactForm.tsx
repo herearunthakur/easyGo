@@ -4,20 +4,34 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ApiError } from "@/lib/api/client";
+import { submitContact } from "@/lib/api/services";
 
 export function ContactForm() {
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      subject: String(fd.get("subject") ?? ""),
+      message: String(fd.get("message") ?? ""),
+    };
+
     setLoading(true);
-    setTimeout(() => {
+    try {
+      const res = await submitContact(payload);
+      toast.success(res.message ?? "Thank you for contacting us!");
+      form.reset();
+    } catch (err) {
+      const message = err instanceof ApiError ? err.message : "Could not send message. Please try again.";
+      toast.error(message);
+    } finally {
       setLoading(false);
-      toast.success("Message sent!", {
-        description: "This is a demo form. Backend integration coming in Phase 2.",
-      });
-      (e.target as HTMLFormElement).reset();
-    }, 600);
+    }
   };
 
   return (

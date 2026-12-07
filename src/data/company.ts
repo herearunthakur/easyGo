@@ -1,6 +1,6 @@
 export const company = {
   name: "EasyGo Technologies",
-  tagline: "Innovation in Electronics & IoT",
+  tagline: "Easy Go for Easy Life",
   phone: "+91 7020251400",
   phoneHref: "tel:+917020251400",
   email: "support@easygo.co.in",

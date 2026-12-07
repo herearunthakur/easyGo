@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { newsItems } from "@/data/news";
+import { newsItems as fallbackNews, type NewsItem } from "@/data/news";
+import { fetchNewsItems } from "@/lib/api/services";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -12,6 +14,14 @@ function formatDate(dateStr: string) {
 }
 
 export function NewsSection() {
+  const [items, setItems] = useState<NewsItem[]>(fallbackNews);
+
+  useEffect(() => {
+    fetchNewsItems().then(setItems);
+  }, []);
+
+  const preview = items.slice(0, 3);
+
   return (
     <section className="bg-muted/50 py-16 md:py-24">
       <div className="container">
@@ -26,7 +36,7 @@ export function NewsSection() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {newsItems.map((item) => (
+          {preview.map((item) => (
             <Card key={item.id} className="hover:shadow-card transition-shadow">
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">

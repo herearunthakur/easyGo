@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { company } from "@/data/company";
 import { footerQuickLinks, productNav } from "@/data/navigation";
+import { VisitorCounter } from "@/components/layout/VisitorCounter";
 
 export function Footer() {
   return (
@@ -81,6 +82,7 @@ export function Footer() {
 
         <div className="mt-10 border-t border-secondary-foreground/20 pt-6 text-center text-sm text-secondary-foreground/60">
           © {new Date().getFullYear()} EasyGo Technologies. All rights reserved.
+          <VisitorCounter />
         </div>
       </div>
     </footer>

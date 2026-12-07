@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
 import { Layout } from "@/components/layout/Layout";
+import { CatalogProvider } from "@/context/CatalogContext";
 
 const Home = lazy(() => import("@/pages/Home"));
 const About = lazy(() => import("@/pages/About"));
@@ -25,6 +26,7 @@ function PageLoader() {
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "") || undefined}>
+      <CatalogProvider>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route element={<Layout />}>
@@ -41,6 +43,7 @@ export default function App() {
           </Route>
         </Routes>
       </Suspense>
+      </CatalogProvider>
       <Toaster position="top-right" richColors />
     </BrowserRouter>
   );
